@@ -177,7 +177,9 @@ function showDrift(label, storeItems, liveItems) {
 function listOne(sourceDir, target) {
   console.log(`\n--- ${target.label}: .ai/ (source of truth) vs ${target.homeDir} (this machine) ---`);
 
-  showDrift('skills', listDirNames(personalSkillsDir(sourceDir)), listDirNames(path.join(target.homeDir, 'skills')));
+  // `synced/` is Claude's own skill-sync bucket (ID-named folders, no SKILL.md), not a skill.
+  const liveSkills = listDirNames(path.join(target.homeDir, 'skills')).filter((name) => name !== 'synced');
+  showDrift('skills', listDirNames(personalSkillsDir(sourceDir)), liveSkills);
   showDrift(
     'hooks',
     listFileNames(sourceHooksDir(sourceDir, target)),
