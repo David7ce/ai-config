@@ -192,8 +192,15 @@ function listOne(sourceDir, target) {
     const storeKeys = Object.keys(store);
     const liveKeys = Object.keys(live);
     showDrift('settings.json', storeKeys, liveKeys);
+    // Object key order is not a difference: Claude Code rewrites settings.json in its own order.
+    const canonical = (value) =>
+      JSON.stringify(value, (_, v) =>
+        v && typeof v === 'object' && !Array.isArray(v)
+          ? Object.fromEntries(Object.keys(v).sort().map((key) => [key, v[key]]))
+          : v
+      );
     const changed = storeKeys.filter(
-      (k) => liveKeys.includes(k) && JSON.stringify(store[k]) !== JSON.stringify(live[k])
+      (k) => liveKeys.includes(k) && canonical(store[k]) !== canonical(live[k])
     );
     if (changed.length) console.log(`settings.json — differs on both sides: ${changed.join(', ')}`);
   }
