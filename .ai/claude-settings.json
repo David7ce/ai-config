@@ -54,17 +54,10 @@
     ]
   },
   "enabledPlugins": {
-    "frontend-design@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true,
-    "ponytail@ponytail": true,
     "superpowers@claude-plugins-official": true,
-    "context7@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "hookify@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
-    "caveman@caveman": true,
-    "obsidian@obsidian-skills": true
+    "obsidian@obsidian-skills": true,
+    "ponytail@ponytail": false
   },
   "extraKnownMarketplaces": {
     "claude-plugins-official": {
@@ -79,12 +72,6 @@
         "repo": "DietrichGebert/ponytail"
       }
     },
-    "caveman": {
-      "source": {
-        "source": "github",
-        "repo": "JuliusBrussee/caveman"
-      }
-    },
     "obsidian-skills": {
       "source": {
         "source": "github",
@@ -95,5 +82,56 @@
   "effortLevel": "high",
   "theme": "auto",
   "remoteControlAtStartup": false,
-  "disableRemoteControl": true
+  "disableRemoteControl": true,
+  "permissions": {
+    "deny": [
+      "mcp__raindrop__delete_collections",
+      "mcp__raindrop__delete_bookmarks",
+      "mcp__raindrop__merge_collections"
+    ]
+  },
+  "skillOverrides": {
+    "ai-music-production": "off",
+    "agents-sdk": "off",
+    "basin": "off",
+    "browser-bookmarks-db": "off",
+    "cloudflare": "off",
+    "cloudflare-email-service": "off",
+    "cloudflare-one": "off",
+    "cloudflare-one-migrations": "off",
+    "durable-objects": "off",
+    "k2": "off",
+    "nextjs-on-cloudflare": "off",
+    "paseo": "off",
+    "paseo-advisor": "off",
+    "paseo-committee": "off",
+    "paseo-handoff": "off",
+    "paseo-help": "off",
+    "paseo-plugin": "off",
+    "sandbox-migrate-to-next": "off",
+    "sandbox-next": "off",
+    "sandbox-stable": "off",
+    "turnstile-spin": "off",
+    "web-perf": "off",
+    "workers-best-practices": "off",
+    "wrangler": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "keybindings-help": "off",
+    "plugin-authoring": "off",
+    "simplify": "off",
+    "loop": "off",
+    "schedule": "off",
+    "artifact-capabilities": "off",
+    "artifact-diagramming": "off",
+    "fewer-permission-prompts": "off"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node \"D:/Workspaces/AgenticHub/workspace-panel/tool/claude-usage-statusline.mjs\""
+  }
 }
