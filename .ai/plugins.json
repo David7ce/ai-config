@@ -323,8 +323,9 @@
   },
   {
     "label": "obsidian",
+    "description": "official Obsidian skills (obsidian-markdown, obsidian-bases, json-canvas, obsidian-cli, defuddle…) for editing vaults — the Obsidian-pkm-vault and the Knowledge vault — https://github.com/obsidianmd/obsidian-skills (moved from kepano/obsidian-skills)",
     "installs": [
-      { "agent": "claude", "shell": "claude plugin marketplace add kepano/obsidian-skills && claude plugin install obsidian@obsidian-skills --scope user" }
+      { "agent": "claude", "shell": "claude plugin marketplace add obsidianmd/obsidian-skills && claude plugin install obsidian@obsidian-skills --scope user" }
     ]
   },
   {
