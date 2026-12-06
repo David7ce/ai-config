@@ -102,17 +102,6 @@
     ]
   },
   {
-    "label": "codebase-memory-mcp",
-    "description": "installs its own MCP server + Claude Code hooks — see https://github.com/DeusData/codebase-memory-mcp",
-    "installs": [
-      {
-        "agent": "claude",
-        "command": "powershell",
-        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", "irm https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/install.ps1 | iex"]
-      }
-    ]
-  },
-  {
     "label": "codex",
     "installs": [
       { "agent": "claude", "shell": "claude plugin marketplace add openai/codex-plugin-cc && claude plugin install codex@openai-codex --scope user" }
