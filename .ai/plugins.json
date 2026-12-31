@@ -318,10 +318,25 @@
     ]
   },
   {
+    "label": "opengym",
+    "description": "openGym training log over MCP, self-hosted sync server. Set OPENGYM_MCP_URL and OPENGYM_MCP_TOKEN first; neither is stored in this repo",
+    "installs": [
+      { "agent": "claude", "shell": "claude mcp add --scope user --transport http opengym \"%OPENGYM_MCP_URL%\" --header \"Authorization: Bearer %OPENGYM_MCP_TOKEN%\"" }
+    ]
+  },
+  {
     "label": "pdf-viewer",
     "description": "Anthropic-built plugin — view, annotate, and sign PDFs in an interactive viewer — knowledge-work-plugins marketplace, needs the knowledge-work-plugins entry installed first",
     "installs": [
       { "agent": "claude", "command": "claude", "args": ["plugin", "install", "pdf-viewer@knowledge-work-plugins", "--scope", "user"] }
+    ]
+  },
+  {
+    "label": "pen-dev-mcp",
+    "description": "MCP server for pen.dev .pen design files. Clone pen-mcp (private repo) to ~/.local/pen-mcp first (npm install && npm run build); this step only registers the built server",
+    "installs": [
+      { "agent": "claude", "shell": "claude mcp add --scope user pen-dev-mcp -- node %USERPROFILE%\\.local\\pen-mcp\\dist\\server.js" },
+      { "agent": "codex", "shell": "codex mcp add pen-dev-mcp -- node %USERPROFILE%\\.local\\pen-mcp\\dist\\server.js" }
     ]
   },
   {
@@ -372,6 +387,14 @@
     "description": "bonfire-systems/reaper-mcp — control REAPER (create/mix/master tracks, MIDI + audio) from Claude via python-reapy. Needs a one-time manual step in REAPER first: Actions > Run ReaScript > scripts/enable_reapy.py from the repo, then restart REAPER to enable its distant API — https://github.com/bonfire-systems/reaper-mcp",
     "installs": [
       { "agent": "claude", "shell": "pip install reaper-mcp-server && claude mcp add -s user reaper -- reaper-mcp-server" }
+    ]
+  },
+  {
+    "label": "responsively",
+    "description": "Responsively App MCP, to check a web page on several screen sizes at once. Needs the Responsively desktop app",
+    "installs": [
+      { "agent": "claude", "command": "claude", "args": ["mcp", "add", "--scope", "user", "responsively", "--", "npx", "-y", "@responsively/mcp"] },
+      { "agent": "codex", "command": "codex", "args": ["mcp", "add", "responsively", "--", "npx", "-y", "@responsively/mcp"] }
     ]
   },
   {

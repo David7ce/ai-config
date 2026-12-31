@@ -332,6 +332,22 @@ function importOne(sourceDir, target, manifest = null) {
 // Not chained into importOne(): import stays pure file-mirroring, plugins is the explicit
 // "go install things" step (network calls, running remote scripts), same reason winget
 // asks you to type `install` rather than doing it as a side effect of anything else.
+// Without an explicit `plugins:` list, plugins.json is a catalog, not a shopping list: ask
+// which entries to install. Returns the same kind of key set pluginsOne filters on.
+async function askPlugins(sourceDir, target) {
+  const file = personalPluginsFile(sourceDir);
+  if (!fs.existsSync(file)) return null; // pluginsOne prints "nothing to install"
+  const items = JSON.parse(fs.readFileSync(file, 'utf8'))
+    .filter((pkg) => pkg.installs.some((s) => !s.agent || (TARGET_ALIASES[s.agent] || s.agent) === target.key))
+    .map((pkg) => ({ key: `plugins:${pkg.label}`, label: pkg.label }));
+  if (!process.stdin.isTTY) {
+    console.log(`${target.label}: not a terminal, so nothing was installed. Available: ${items.map((i) => i.label).join(', ')}`);
+    console.log(`Add "plugins:<name>" lines to .ai/${target.key}-import.txt, or run \`dotfiles plugins --all\`.`);
+    return new Set();
+  }
+  return pickFromMenu(items, `${target.label}: which plugins do you want to install?`);
+}
+
 function pluginsOne(sourceDir, target, manifest = null) {
   const file = personalPluginsFile(sourceDir);
   if (!fs.existsSync(file)) {
@@ -450,7 +466,11 @@ async function run(argv, defaultSourceDir) {
       const manifest = flags.has('all') ? null : readImportManifest(sourceDir, target);
       importOne(sourceDir, target, manifest);
     } else if (action === 'plugins') {
-      const manifest = flags.has('all') ? null : readImportManifest(sourceDir, target);
+      let manifest = flags.has('all') ? null : readImportManifest(sourceDir, target);
+      if (!flags.has('all') && categorySelection(manifest, 'plugins') === null) {
+        manifest = await askPlugins(sourceDir, target);
+        if (manifest && manifest.size === 0) continue; // nothing picked
+      }
       pluginsOne(sourceDir, target, manifest);
     } else if (action === 'tree') treeOne(sourceDir, target);
     else if (action === 'remove') {

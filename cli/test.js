@@ -607,23 +607,22 @@ async function main() {
     assert.strictEqual(dollarLineCount(allOutput), 2, 'run(plugins --all): manifest is bypassed, both packages install');
     assert.doesNotMatch(allOutput, /skipping/, 'run(plugins --all): no skip line since the manifest is bypassed entirely');
 
-    // Case 3 (per-category opt-in fallback): a manifest that exists but never mentions
-    // plugins: at all — e.g. it only curates skills — must install every plugin, not zero.
+    // Case 3: plugins.json is a catalog. A manifest that never mentions plugins: must not
+    // install everything; without a terminal to ask on, it installs nothing and says why.
     const neverMentionedSourceDir = path.join(tmp, 'plugins-source-never-mentioned');
     fs.mkdirSync(neverMentionedSourceDir, { recursive: true });
     fs.writeFileSync(path.join(neverMentionedSourceDir, 'plugins.json'), JSON.stringify(twoPackagesFixture()));
     fs.writeFileSync(path.join(neverMentionedSourceDir, 'claude-import.txt'), 'skills:some-skill\n'); // no plugins: line at all
     const neverMentionedHome = path.join(tmp, 'plugins-home-never-mentioned');
+    const wasTTY = process.stdin.isTTY;
+    process.stdin.isTTY = false; // the test never answers a menu
     const neverMentionedOutput = await capture(() => dotfiles.run(['plugins', '--claude', '--home', neverMentionedHome], neverMentionedSourceDir));
-    assert.strictEqual(
-      dollarLineCount(neverMentionedOutput),
-      2,
-      'run(plugins): a manifest that never mentions plugins: installs everything, not nothing (per-category opt-in fallback)'
-    );
-    assert.doesNotMatch(neverMentionedOutput, /skipping/, 'run(plugins): no skip lines when plugins: was never mentioned');
+    process.stdin.isTTY = wasTTY;
+    assert.strictEqual(dollarLineCount(neverMentionedOutput), 0, 'run(plugins): without a plugins: list and no terminal, nothing installs');
+    assert.match(neverMentionedOutput, /nothing was installed/, 'run(plugins): says why nothing installed');
   }
 
-  await dotfiles.run(['plugins', '--claude', '--home', fakeHome], sourceDir); // just confirm it doesn't throw
+  await dotfiles.run(['plugins', '--claude', '--all', '--home', fakeHome], sourceDir); // just confirm it doesn't throw
 
   // dotfiles list's drift check must extract "shell-demo@bar" from the {shell} step above,
   // the same way it does from a plain {command, args} step, to compare against enabledPlugins

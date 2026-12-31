@@ -128,7 +128,9 @@ gets a `<tool>-` prefixed filename instead of a subfolder (`.ai/claude-settings.
   to check what's active) — it only touches `.ai/claude-settings.json`'s `model`/`env` keys,
   everything else (hooks, enabledPlugins, ...) is untouched. Then `dotfiles import` to apply.
 - Machine-wide installers (Claude plugins, `mcp add` registrations, any other one-time
-  setup command): edit `.ai/plugins.json`, then `dotfiles plugins`.
+  setup command): edit `.ai/plugins.json`, then `dotfiles plugins`. The file is a catalog:
+  it installs the `plugins:` lines of `.ai/<tool>-import.txt` or, without any, asks which
+  ones; `--all` installs everything.
 - Project-scoped MCP servers (this project's, shared via git): edit `.ai/mcp-servers.json`,
   then `node cli/index.js --mcp`.
 - Applying this machine's dotfiles (Claude Code, GitHub Copilot CLI, Antigravity CLI):
