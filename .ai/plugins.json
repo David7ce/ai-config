@@ -49,6 +49,14 @@
     ]
   },
   {
+    "label": "bleed",
+    "description": "Bleed (alpha, MIT) — design editor with a local MCP server, https://github.com/anomalyco/bleed. Runs in Linux: from Windows it installs into the default WSL distro (cli/install-bleed.sh). For browser rendering it uses BLEED_CHROME or Playwright's Chromium",
+    "installs": [
+      { "agent": "claude", "shell": "wsl -e sh cli/install-bleed.sh && claude mcp add --scope user bleed -- wsl.exe -e sh -c \"exec $HOME/.local/bin/bleed mcp\"" },
+      { "agent": "codex", "shell": "wsl -e sh cli/install-bleed.sh && codex mcp add bleed -- wsl.exe -e sh -c \"exec $HOME/.local/bin/bleed mcp\"" }
+    ]
+  },
+  {
     "label": "brand-voice",
     "description": "Tribe AI plugin — discover brand voice and validate AI-generated content against it — knowledge-work-plugins marketplace, needs the knowledge-work-plugins entry installed first",
     "installs": [
