@@ -23,6 +23,10 @@ cat > "$wrapper" <<'EOF'
 #!/bin/sh
 [ -n "${BLEED_CHROME:-}" ] || BLEED_CHROME=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | sort -V | tail -1)
 export BLEED_CHROME
+# The MCP server reads and writes only inside granted folders: grant the one it starts in.
+[ "${1:-}" != mcp ] || set -- "$@" --local --allow-read "$PWD" --allow-write "$PWD"
+# "bleed serve" runs the whole editor on http://127.0.0.1:48995/app, with the bundled files.
+[ "${1:-}" != serve ] || set -- "$@" --dist "$HOME/.local/share/bleed/app/Bleed.AppDir/usr/share/bleed/dist"
 exec "$HOME/.local/share/bleed/app/Bleed.AppDir/usr/bin/bleed" "$@"
 EOF
 chmod +x "$wrapper"
