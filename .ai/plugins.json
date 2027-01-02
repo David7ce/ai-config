@@ -57,6 +57,13 @@
     ]
   },
   {
+    "label": "bob",
+    "description": "bob (MIT) — small local 3D modeling and rendering engine for agents, used from the shell, https://github.com/Bndrwe/bob. Installs the Linux binary (WSL from Windows). Its skill is .ai/skills/personal/bob, applied with dotfiles import",
+    "installs": [
+      { "shell": "wsl -e sh cli/install-bob.sh" }
+    ]
+  },
+  {
     "label": "brand-voice",
     "description": "Tribe AI plugin — discover brand voice and validate AI-generated content against it — knowledge-work-plugins marketplace, needs the knowledge-work-plugins entry installed first",
     "installs": [
